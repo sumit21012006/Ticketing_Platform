@@ -1,0 +1,445 @@
+[
+  {
+    "timestamp": 1777414739.704923,
+    "event": "parallel_metrics",
+    "process_id": null,
+    "details": {
+      "mean_of_means": 0.5049829591271796,
+      "workers": 2.0
+    }
+  },
+  {
+    "timestamp": 1777414739.7059245,
+    "event": "system_boot",
+    "process_id": null,
+    "details": {}
+  },
+  {
+    "timestamp": 1777414739.7059245,
+    "event": "boot_complete",
+    "process_id": null,
+    "details": {
+      "scheduler": "FCFS",
+      "mode": "bookmyshow_like_ui"
+    }
+  },
+  {
+    "timestamp": 1777414739.7059245,
+    "event": "storefront_opened",
+    "process_id": null,
+    "details": {
+      "events": 3,
+      "shows": 6
+    }
+  },
+  {
+    "timestamp": 1777414756.409774,
+    "event": "payment_authorization_started",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0001",
+      "intent_id": "pi_00000001",
+      "seat_count": 1,
+      "amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414757.2537642,
+    "event": "process_created",
+    "process_id": 1,
+    "details": {
+      "memory_allocated": true,
+      "seat": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414757.2537642,
+    "event": "payment_authorization_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0001",
+      "intent_id": "pi_00000001",
+      "transaction_id": "TXN-000001-450E56",
+      "latency_ms": 844.0,
+      "gateway": "TOSBank-UPI"
+    }
+  },
+  {
+    "timestamp": 1777414757.25975,
+    "event": "seat_allocated",
+    "process_id": 1,
+    "details": {
+      "category": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414757.25975,
+    "event": "booking_submitted",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0001",
+      "event_id": "evt-red-room",
+      "show_id": "show-red-room-730",
+      "seats": [
+        "J16"
+      ],
+      "payment_intent_id": "pi_00000001",
+      "payment_transaction_id": "TXN-000001-450E56"
+    }
+  },
+  {
+    "timestamp": 1777414757.2644777,
+    "event": "scheduled",
+    "process_id": 1,
+    "details": {
+      "algorithm": "FCFS"
+    }
+  },
+  {
+    "timestamp": 1777414757.2714539,
+    "event": "payment_settlement_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0001",
+      "intent_id": "pi_00000001",
+      "status": "captured",
+      "captured_amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414757.2848942,
+    "event": "process_terminated",
+    "process_id": 1,
+    "details": {
+      "reason": "ticket_booked"
+    }
+  },
+  {
+    "timestamp": 1777414764.4743311,
+    "event": "payment_authorization_started",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0002",
+      "intent_id": "pi_00000002",
+      "seat_count": 1,
+      "amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414765.4503145,
+    "event": "process_created",
+    "process_id": 2,
+    "details": {
+      "memory_allocated": true,
+      "seat": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414765.4503145,
+    "event": "payment_authorization_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0002",
+      "intent_id": "pi_00000002",
+      "transaction_id": "TXN-000002-F74F9E",
+      "latency_ms": 975.98,
+      "gateway": "TOSBank-UPI"
+    }
+  },
+  {
+    "timestamp": 1777414765.4540393,
+    "event": "seat_allocated",
+    "process_id": 2,
+    "details": {
+      "category": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414765.4540393,
+    "event": "booking_submitted",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0002",
+      "event_id": "evt-red-room",
+      "show_id": "show-red-room-730",
+      "seats": [
+        "J15"
+      ],
+      "payment_intent_id": "pi_00000002",
+      "payment_transaction_id": "TXN-000002-F74F9E"
+    }
+  },
+  {
+    "timestamp": 1777414765.4656048,
+    "event": "payment_settlement_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0002",
+      "intent_id": "pi_00000002",
+      "status": "captured",
+      "captured_amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414765.4706163,
+    "event": "scheduled",
+    "process_id": 2,
+    "details": {
+      "algorithm": "FCFS"
+    }
+  },
+  {
+    "timestamp": 1777414765.4900024,
+    "event": "process_terminated",
+    "process_id": 2,
+    "details": {
+      "reason": "ticket_booked"
+    }
+  },
+  {
+    "timestamp": 1777414770.6164775,
+    "event": "payment_authorization_started",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0003",
+      "intent_id": "pi_00000003",
+      "seat_count": 1,
+      "amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414771.426692,
+    "event": "process_created",
+    "process_id": 3,
+    "details": {
+      "memory_allocated": true,
+      "seat": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414771.426692,
+    "event": "payment_authorization_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0003",
+      "intent_id": "pi_00000003",
+      "transaction_id": "TXN-000003-D9AD6A",
+      "latency_ms": 811.22,
+      "gateway": "TOSBank-UPI"
+    }
+  },
+  {
+    "timestamp": 1777414771.4348655,
+    "event": "seat_allocated",
+    "process_id": 3,
+    "details": {
+      "category": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414771.4348655,
+    "event": "booking_submitted",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0003",
+      "event_id": "evt-red-room",
+      "show_id": "show-red-room-730",
+      "seats": [
+        "J14"
+      ],
+      "payment_intent_id": "pi_00000003",
+      "payment_transaction_id": "TXN-000003-D9AD6A"
+    }
+  },
+  {
+    "timestamp": 1777414771.4518168,
+    "event": "scheduled",
+    "process_id": 3,
+    "details": {
+      "algorithm": "FCFS"
+    }
+  },
+  {
+    "timestamp": 1777414771.452785,
+    "event": "payment_settlement_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0003",
+      "intent_id": "pi_00000003",
+      "status": "captured",
+      "captured_amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414771.4718652,
+    "event": "process_terminated",
+    "process_id": 3,
+    "details": {
+      "reason": "ticket_booked"
+    }
+  },
+  {
+    "timestamp": 1777414779.1226006,
+    "event": "payment_authorization_started",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0004",
+      "intent_id": "pi_00000004",
+      "seat_count": 1,
+      "amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414779.82505,
+    "event": "process_created",
+    "process_id": 4,
+    "details": {
+      "memory_allocated": true,
+      "seat": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414779.82505,
+    "event": "payment_authorization_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0004",
+      "intent_id": "pi_00000004",
+      "transaction_id": "TXN-000004-928F5E",
+      "latency_ms": 700.93,
+      "gateway": "TOSBank-UPI"
+    }
+  },
+  {
+    "timestamp": 1777414779.8548265,
+    "event": "seat_allocated",
+    "process_id": 4,
+    "details": {
+      "category": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414779.8548265,
+    "event": "booking_submitted",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0004",
+      "event_id": "evt-red-room",
+      "show_id": "show-red-room-730",
+      "seats": [
+        "J13"
+      ],
+      "payment_intent_id": "pi_00000004",
+      "payment_transaction_id": "TXN-000004-928F5E"
+    }
+  },
+  {
+    "timestamp": 1777414779.8711522,
+    "event": "scheduled",
+    "process_id": 4,
+    "details": {
+      "algorithm": "FCFS"
+    }
+  },
+  {
+    "timestamp": 1777414779.8900938,
+    "event": "process_terminated",
+    "process_id": 4,
+    "details": {
+      "reason": "ticket_booked"
+    }
+  },
+  {
+    "timestamp": 1777414779.8900938,
+    "event": "payment_settlement_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0004",
+      "intent_id": "pi_00000004",
+      "status": "captured",
+      "captured_amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414816.6702514,
+    "event": "payment_authorization_started",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0005",
+      "intent_id": "pi_00000005",
+      "seat_count": 1,
+      "amount": 240
+    }
+  },
+  {
+    "timestamp": 1777414818.0943437,
+    "event": "process_created",
+    "process_id": 5,
+    "details": {
+      "memory_allocated": true,
+      "seat": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414818.095387,
+    "event": "payment_authorization_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0005",
+      "intent_id": "pi_00000005",
+      "transaction_id": "TXN-000005-1F4D83",
+      "latency_ms": 1424.09,
+      "gateway": "TOSBank-UPI"
+    }
+  },
+  {
+    "timestamp": 1777414818.1109865,
+    "event": "seat_allocated",
+    "process_id": 5,
+    "details": {
+      "category": "Silver"
+    }
+  },
+  {
+    "timestamp": 1777414818.1109865,
+    "event": "booking_submitted",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0005",
+      "event_id": "evt-red-room",
+      "show_id": "show-red-room-730",
+      "seats": [
+        "H14"
+      ],
+      "payment_intent_id": "pi_00000005",
+      "payment_transaction_id": "TXN-000005-1F4D83"
+    }
+  },
+  {
+    "timestamp": 1777414818.1446443,
+    "event": "scheduled",
+    "process_id": 5,
+    "details": {
+      "algorithm": "FCFS"
+    }
+  },
+  {
+    "timestamp": 1777414818.1698189,
+    "event": "process_terminated",
+    "process_id": 5,
+    "details": {
+      "reason": "ticket_booked"
+    }
+  },
+  {
+    "timestamp": 1777414818.4675238,
+    "event": "payment_settlement_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0005",
+      "intent_id": "pi_00000005",
+      "status": "captured",
+      "captured_amount": 240
+    }
+  }
+]
