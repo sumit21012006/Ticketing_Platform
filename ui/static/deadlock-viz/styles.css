@@ -1,0 +1,765 @@
+/* ============================================
+   OS Concepts Visualizer - Custom Styles
+   ============================================ */
+
+/* Root Variables for Consistent Theming */
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --dark-color: #212529;
+    --light-color: #f8f9fa;
+    --process-color: #0d6efd;
+    --resource-color: #fd7e14;
+    --request-arrow-color: #6f42c1;
+    --allocation-arrow-color: #20c997;
+    --deadlock-color: #dc3545;
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Body and General Styling */
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+}
+
+/* ============================================
+   Graph Container and SVG Styling
+   ============================================ */
+.graph-container {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+#deadlock-graph {
+    display: block;
+}
+
+/* Node Styling */
+.process-node {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.process-node circle {
+    fill: var(--process-color);
+    stroke: #0a4a8a;
+    stroke-width: 3;
+    transition: all 0.3s ease;
+}
+
+.process-node text {
+    fill: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+.process-node:hover circle {
+    fill: #0b5ed7;
+    r: 32;
+    filter: drop-shadow(0 0 8px rgba(13, 110, 253, 0.6));
+}
+
+.resource-node {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.resource-node rect {
+    fill: var(--resource-color);
+    stroke: #c45a0a;
+    stroke-width: 3;
+    rx: 5;
+    ry: 5;
+    transition: all 0.3s ease;
+}
+
+.resource-node text {
+    fill: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+.resource-node:hover rect {
+    fill: #ff9233;
+    filter: drop-shadow(0 0 8px rgba(253, 126, 20, 0.6));
+}
+
+/* Deadlock State Styling */
+.process-node.deadlock circle {
+    fill: var(--deadlock-color) !important;
+    stroke: #a71d2a !important;
+    animation: deadlockPulse 1.5s ease-in-out infinite;
+}
+
+.resource-node.deadlock rect {
+    fill: var(--deadlock-color) !important;
+    stroke: #a71d2a !important;
+    animation: deadlockPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes deadlockPulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(220, 53, 69, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 20px rgba(220, 53, 69, 0.9));
+    }
+}
+
+/* Removed/Victim Node Styling */
+.node-removed {
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: scale(0);
+}
+
+/* Arrow/Edge Styling */
+.edge {
+    fill: none;
+    stroke-width: 2;
+    transition: all 0.3s ease;
+}
+
+.edge.request-edge {
+    stroke: var(--request-arrow-color);
+    marker-end: url(#requestMarker);
+}
+
+.edge.allocation-edge {
+    stroke: var(--allocation-arrow-color);
+    marker-end: url(#allocationMarker);
+}
+
+.edge.deadlock-edge {
+    stroke: var(--deadlock-color) !important;
+    stroke-width: 3 !important;
+    animation: deadlockEdgePulse 1s ease-in-out infinite;
+}
+
+@keyframes deadlockEdgePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Arrow Markers */
+.marker-arrow {
+    fill: currentColor;
+}
+
+/* ============================================
+   Legend Styling
+   ============================================ */
+.legend {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555;
+}
+
+.legend-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--process-color);
+    border: 2px solid #0a4a8a;
+    display: inline-block;
+}
+
+.legend-square {
+    width: 20px;
+    height: 20px;
+    background: var(--resource-color);
+    border: 2px solid #c45a0a;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.legend-arrow {
+    width: 30px;
+    height: 3px;
+    position: relative;
+    display: inline-block;
+}
+
+.legend-arrow.request {
+    background: var(--request-arrow-color);
+}
+
+.legend-arrow.request::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: -4px;
+    border: 5px solid transparent;
+    border-left-color: var(--request-arrow-color);
+}
+
+.legend-arrow.allocation {
+    background: var(--allocation-arrow-color);
+}
+
+.legend-arrow.allocation::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: -4px;
+    border: 5px solid transparent;
+    border-left-color: var(--allocation-arrow-color);
+}
+
+/* ============================================
+   Button Styling
+   ============================================ */
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   Banker's Algorithm Section
+   ============================================ */
+.available-resources {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.resource-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.resource-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4);
+    animation: badgeAppear 0.5s ease;
+}
+
+@keyframes badgeAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Table Styling */
+.table-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.table {
+    font-size: 14px;
+}
+
+.table thead th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+.table tbody tr.safe-sequence {
+    background-color: rgba(25, 135, 84, 0.15) !important;
+    animation: safeHighlight 1s ease;
+}
+
+@keyframes safeHighlight {
+    0% {
+        background-color: rgba(25, 135, 84, 0.5);
+    }
+    100% {
+        background-color: rgba(25, 135, 84, 0.15);
+    }
+}
+
+/* Resource Array Display */
+.resource-array {
+    display: flex;
+    gap: 4px;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+.resource-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    padding: 3px 6px;
+    background: #e9ecef;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+/* ============================================
+   Logs Panel Styling
+   ============================================ */
+.logs-container {
+    max-height: 250px;
+    overflow-y: auto;
+    background: #1e1e1e;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 13px;
+}
+
+.log-entry {
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    animation: logAppear 0.3s ease;
+    display: flex;
+    gap: 10px;
+}
+
+@keyframes logAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-time {
+    color: #888;
+    white-space: nowrap;
+    min-width: 70px;
+}
+
+.log-message {
+    color: #ffffff;
+    word-wrap: break-word;
+}
+
+.log-entry.info .log-time {
+    color: #0dcaf0;
+}
+
+.log-entry.info .log-message {
+    color: #ffffff;
+}
+
+.log-entry.success .log-time {
+    color: #198754;
+}
+
+.log-entry.success .log-message {
+    color: #ffffff;
+}
+
+.log-entry.warning .log-time {
+    color: #ffc107;
+}
+
+.log-entry.warning .log-message {
+    color: #ffffff;
+}
+
+.log-entry.error .log-time {
+    color: #dc3545;
+}
+
+.log-entry.error .log-message {
+    color: #ffffff;
+}
+
+.log-entry.deadlock .log-time {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.log-entry.deadlock .log-message {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Scrollbar Styling */
+.logs-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.logs-container::-webkit-scrollbar-track {
+    background: #2d2d2d;
+    border-radius: 4px;
+}
+
+.logs-container::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+.logs-container::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* ============================================
+   Modal Styling
+   ============================================ */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    border-radius: 12px 12px 0 0;
+    border-bottom: 2px solid #eee;
+}
+
+.modal-body {
+    padding: 25px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Safe State Modal */
+#safe-modal-content.safe .modal-header {
+    background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+    color: white;
+}
+
+#safe-modal-content.unsafe .modal-header {
+    background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+    color: white;
+}
+
+/* Deadlock Modal */
+#modal-content.deadlock-detected .modal-header {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+}
+
+#modal-content.no-deadlock .modal-header {
+    background: linear-gradient(135deg, #198754 0%, #17a2b8 100%);
+    color: white;
+}
+
+/* Sequence Display */
+.sequence-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.sequence-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 3px 10px rgba(25, 135, 84, 0.3);
+    animation: sequenceAppear 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes sequenceAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.sequence-arrow {
+    color: #6c757d;
+    font-size: 20px;
+    animation: sequenceAppear 0.5s ease forwards;
+    opacity: 0;
+}
+
+/* Alert Boxes */
+.alert-box {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.alert-box.success {
+    background: rgba(25, 135, 84, 0.1);
+    border: 2px solid #198754;
+    color: #198754;
+}
+
+.alert-box.danger {
+    background: rgba(220, 53, 69, 0.1);
+    border: 2px solid #dc3545;
+    color: #dc3545;
+}
+
+.alert-box.warning {
+    background: rgba(255, 193, 7, 0.1);
+    border: 2px solid #ffc107;
+    color: #856404;
+}
+
+/* ============================================
+   System Status Badge
+   ============================================ */
+#system-status {
+    font-size: 12px;
+    padding: 6px 12px;
+    transition: all 0.3s ease;
+}
+
+#system-status.normal {
+    background-color: #198754 !important;
+}
+
+#system-status.deadlock {
+    background-color: #dc3545 !important;
+    animation: statusPulse 1s ease-in-out infinite;
+}
+
+#system-status.recovered {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 991px) {
+    .graph-container {
+        height: 350px;
+    }
+
+    #deadlock-graph {
+        height: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 16px;
+    }
+
+    .navbar-text {
+        font-size: 12px;
+    }
+
+    .graph-container {
+        height: 300px;
+    }
+
+    #deadlock-graph {
+        height: 300px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .legend-item {
+        font-size: 12px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+
+    .resource-badge {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+/* ============================================
+   Loading Animation
+   ============================================ */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   Tooltip Styling
+   ============================================ */
+.node-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    max-width: 200px;
+}
+
+.node-tooltip.visible {
+    opacity: 1;
+}
+
+/* ============================================
+   Additional Animations
+   ============================================ */
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Edge animation for drawing */
+.edge-draw {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawEdge 1s ease forwards;
+}
+
+@keyframes drawEdge {
+    to {
+        stroke-dashoffset: 0;
+    }
+}

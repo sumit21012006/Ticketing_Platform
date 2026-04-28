@@ -1,0 +1,35 @@
+[
+  {
+    "timestamp": 1777405048.0830057,
+    "event": "parallel_metrics",
+    "process_id": null,
+    "details": {
+      "mean_of_means": 0.5049829591271799,
+      "workers": 2.0
+    }
+  },
+  {
+    "timestamp": 1777405048.0830057,
+    "event": "system_boot",
+    "process_id": null,
+    "details": {}
+  },
+  {
+    "timestamp": 1777405048.0846784,
+    "event": "boot_complete",
+    "process_id": null,
+    "details": {
+      "scheduler": "FCFS",
+      "mode": "bookmyshow_like_ui"
+    }
+  },
+  {
+    "timestamp": 1777405048.0846784,
+    "event": "storefront_opened",
+    "process_id": null,
+    "details": {
+      "events": 3,
+      "shows": 6
+    }
+  }
+]
