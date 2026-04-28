@@ -1,0 +1,125 @@
+[
+  {
+    "timestamp": 1777409072.7764337,
+    "event": "parallel_metrics",
+    "process_id": null,
+    "details": {
+      "mean_of_means": 0.5049829591271796,
+      "workers": 2.0
+    }
+  },
+  {
+    "timestamp": 1777409072.777669,
+    "event": "system_boot",
+    "process_id": null,
+    "details": {}
+  },
+  {
+    "timestamp": 1777409072.7832348,
+    "event": "boot_complete",
+    "process_id": null,
+    "details": {
+      "scheduler": "FCFS",
+      "mode": "bookmyshow_like_ui"
+    }
+  },
+  {
+    "timestamp": 1777409072.7832348,
+    "event": "storefront_opened",
+    "process_id": null,
+    "details": {
+      "events": 3,
+      "shows": 6
+    }
+  },
+  {
+    "timestamp": 1777409124.0928364,
+    "event": "payment_authorization_started",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0001",
+      "intent_id": "pi_00000001",
+      "seat_count": 1,
+      "amount": 620
+    }
+  },
+  {
+    "timestamp": 1777409124.5975935,
+    "event": "process_created",
+    "process_id": 1,
+    "details": {
+      "memory_allocated": true,
+      "seat": "VIP"
+    }
+  },
+  {
+    "timestamp": 1777409124.5975935,
+    "event": "payment_authorization_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0001",
+      "intent_id": "pi_00000001",
+      "transaction_id": "TXN-000001-67C4FE",
+      "latency_ms": 504.76,
+      "gateway": "TOSBank-UPI"
+    }
+  },
+  {
+    "timestamp": 1777409124.6293273,
+    "event": "scheduled",
+    "process_id": 1,
+    "details": {
+      "algorithm": "FCFS"
+    }
+  },
+  {
+    "timestamp": 1777409124.6511538,
+    "event": "seat_allocated",
+    "process_id": 1,
+    "details": {
+      "category": "VIP"
+    }
+  },
+  {
+    "timestamp": 1777409124.6511538,
+    "event": "booking_submitted",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0001",
+      "event_id": "evt-red-room",
+      "show_id": "show-red-room-730",
+      "seats": [
+        "A3"
+      ],
+      "payment_intent_id": "pi_00000001",
+      "payment_transaction_id": "TXN-000001-67C4FE"
+    }
+  },
+  {
+    "timestamp": 1777409124.6564536,
+    "event": "payment_settlement_completed",
+    "process_id": null,
+    "details": {
+      "order_id": "BMS-0001",
+      "intent_id": "pi_00000001",
+      "status": "captured",
+      "captured_amount": 620
+    }
+  },
+  {
+    "timestamp": 1777409124.6604598,
+    "event": "scheduled",
+    "process_id": 1,
+    "details": {
+      "algorithm": "FCFS"
+    }
+  },
+  {
+    "timestamp": 1777409124.6730316,
+    "event": "process_terminated",
+    "process_id": 1,
+    "details": {
+      "reason": "ticket_booked"
+    }
+  }
+]
